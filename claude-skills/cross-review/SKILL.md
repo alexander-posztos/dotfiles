@@ -1,12 +1,19 @@
 ---
 name: cross-review
-description: Cross-model code review of a commit, range, or uncommitted changes by a Codex reviewer. Use when the user wants a second opinion on code, or another skill needs a cross-model verdict.
-argument-hint: "[<git-ref>|uncommitted] [in <path>] [\"focus\"]"
+description: Cross-model code review of a commit, range, or uncommitted changes by GPT Astra and Gemini Neon reviewers. Use when the user wants a second opinion on code, or another skill needs a cross-model verdict.
+argument-hint: "[gpt|gemini] [<git-ref>|uncommitted] [in <path>] [\"focus\"]"
 ---
 
 # Cross-review
 
-Arguments, all optional, any order: a target (`uncommitted`, a ref, or a range; default `HEAD`), `in <path>` for the repo (default the current toplevel), and free text as focus.
+Arguments, all optional, any order: a target (`uncommitted`, a ref, or a range; default `HEAD`), `in <path>` for the repo (default the current toplevel), free text as focus, and `gpt` or `gemini` to run only that reviewer (default both).
+
+## Reviewers
+
+| Arg | Id prefix | `target` |
+| --- | --- | --- |
+| `gpt` | `A` | `{ providerInstanceId: "codex", model: "gpt-6-astra", options: { reasoningEffort: "high", serviceTier: "priority" } }` |
+| `gemini` | `N` | `{ providerInstanceId: "antigravity", model: "gemini-4-neon", options: { thought_level: "high" } }` |
 
 ## Grades
 
@@ -18,7 +25,7 @@ A finding is graded against the intent of the change.
 
 ## Steps
 
-1. Call `delegate_task` with `role: "review"`, `title: "review <target>"`, `target: { providerInstanceId: "codex", model: "gpt-6-astra", options: { reasoningEffort: "high", serviceTier: "priority" } }`, and this brief:
+1. Call `delegate_task` once per selected reviewer, all in the same message so they run in parallel, with `role: "review"`, `title: "review <target> (<arg>)"`, the reviewer's `target`, and this brief (`<P>` is the reviewer's id prefix):
 
    ```
    Review <TARGET> in <REPO_PATH>. For uncommitted changes, include untracked files.
@@ -34,21 +41,21 @@ A finding is graded against the intent of the change.
    Grade each finding:
    <the three grade lines from Grades, verbatim>
    One line per finding, with ids that stay stable across rounds:
-   S1 [blocker|should|nit] <file>:<line> <the concrete failure>. Fix: <suggestion>
+   <P>1 [blocker|should|nit] <file>:<line> <the concrete failure>. Fix: <suggestion>
    If nothing is wrong, name what you inspected.
    End with exactly one line. N counts blockers and shoulds, and nits alone are APPROVE:
    VERDICT: APPROVE | VERDICT: CHANGES (N)
    ```
 
-2. When the result arrives, relay the report verbatim. Without a `VERDICT:` line, append `VERDICT: UNKNOWN (no verdict emitted)`.
-3. Regrade every finding against the code and the Grades above, whatever grade it arrived with. Under the report, add one line per id with its outcome and the reason:
+2. When the results arrive, relay each report verbatim under the reviewer's name. To a report without a `VERDICT:` line, append `VERDICT: UNKNOWN (no verdict emitted)`. If a reviewer is unavailable or fails, say so and carry on with the other.
+3. Regrade every finding against the code and the Grades above, whatever grade it arrived with. Under the reports, add one line per id with its outcome and the reason. Two ids for the same finding share one line:
    - `fix`: a blocker or should you confirmed in the code.
    - `disagree`: the claim is wrong, with the evidence (file:line, test, output).
    - `declined`: a nit, or out of scope.
-4. Run `git status --short` in the repo and report any change the reviewer made.
+4. Run `git status --short` in the repo and report any change a reviewer made.
 
 ## Fixes and rounds
 
 When fixes follow the review, they cover the `fix` ids, each with the smallest change that corrects the case that happened (delete or narrow before adding a helper, option or guard). `declined` ids stay a list for the user to pick from.
 
-The caller sets the number of rounds, three at most. A further round runs when a fix changed behaviour. Its brief adds the outcome lines from step 3 and asks the reviewer to mark each old id `resolved` or `still open: <reason>` and to read only the code changed since the last round.
+The caller sets the number of rounds, three at most. A further round runs when a fix changed behaviour. It goes to the reviewers that had a `fix` id. The brief adds that reviewer's outcome lines from step 3 and asks it to mark each old id `resolved` or `still open: <reason>` and to read only the code changed since the last round.
