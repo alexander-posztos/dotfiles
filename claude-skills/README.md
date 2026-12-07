@@ -11,23 +11,19 @@ A few custom [Claude Code](https://claude.com/claude-code) skills I use day to d
 | `texten-at` | German copy without AI tells, in Austrian standard German. 27 patterns (English-shaped German, AI vocabulary, grammar and structure tells) plus a Germany-German to Austrian mapping. Audits or rewrites. See its own [README](texten-at/README.md). |
 | `walkthrough` | Explains a file, PR, diff or topic one logical block at a time and waits for your "next" before continuing. You drive the pace, it never runs ahead. |
 | `variants` | Builds N genuinely distinct design variants of a UI section inside the real app behind a floating switcher. You flip through them live, pick one, and it promotes the winner and deletes the scaffolding. |
-| `strategy-debate` | Multi-turn strategy debate between Claude and GPT via the Codex CLI, with a synthesis of agreements, disputes and a joint recommendation at the end. |
+| `strategy-debate` | Multi-round strategy debate across the Arena model roster via T3 Code `delegate_task`, with a synthesis of agreements, disputes, a recommendation and evidence to collect. |
 | `simpler` | Re-explains the previous answer in ASD-STE100-inspired simplified language. For when an explanation didn't land. |
-| `implement` | GitHub issue in, PR out, with proof: own worktree and dev server per issue, red/green tests, a browser click-through with screenshots, a cross-model review, a second model clicking through the UI, and an HTML report in chat that says where to click. A project skill with a config block. See its own [README](implement/README.md). |
-| `cross-review` | Cross-model code review in T3 Code. Hands a commit, range or uncommitted changes to a Codex child via `delegate_task`, relays its report verbatim, and regrades each finding (blocker, should, nit) against the code. Ends with an APPROVE / CHANGES verdict. |
-| `arena` | Cross-model debate on a non-obvious decision in T3 Code. Three models from three providers answer blind via `delegate_task`, rebut each other once with anonymized answers, and the moderator reports agreements, disputes, new angles and a recommendation. |
+| `implement` | GitHub issue in, PR out, with proof: own worktree and dev server per issue, red/green tests, a browser click-through with screenshots, a cross-model review (`cross-review`), a `gpt-6.2-astra` UI click-through, and an HTML report in chat that says where to click. See its own [README](implement/README.md). |
+| `cross-review` | Cross-model code review in T3 Code using the Arena model roster. Hands a commit, range or uncommitted changes to parallel reviewers via `delegate_task`, relays their reports verbatim, and regrades each finding (blocker, should, nit) against the code. Ends with an APPROVE / CHANGES verdict. |
+| `arena` | Cross-model debate on a non-obvious decision in T3 Code. Five models from four providers answer blind via `delegate_task`, rebut each other once with anonymized answers, and the moderator reports agreements, disputes, new angles and a recommendation. |
 
 ## Install
 
-Claude Code loads skills from `~/.claude/skills/` (available everywhere) or
-`.claude/skills/` inside a project. Drop a skill folder into either one:
+Run `./link.sh` to symlink all skills into `~/.agents/skills/` (shared across
+Claude Code, Codex, Grok, and Antigravity), or link an individual skill:
 
 ```bash
-# user-level: available in every project
-cp -R claude-skills/grill-me ~/.claude/skills/
-
-# or symlink it so a git pull keeps it up to date
-ln -s "$PWD/claude-skills/grill-me" ~/.claude/skills/grill-me
+ln -s "$PWD/grill-me" ~/.agents/skills/grill-me
 ```
 
 Then invoke it in a session: `/grill-me`, `/handoff`, `/to-html`, `/close-the-loop`,

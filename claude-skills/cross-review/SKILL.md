@@ -1,19 +1,16 @@
 ---
 name: cross-review
-description: Cross-model code review of a commit, range, or uncommitted changes by GPT Astra and Gemini Neon reviewers. Use when the user wants a second opinion on code, or another skill needs a cross-model verdict.
-argument-hint: "[gpt|gemini] [<git-ref>|uncommitted] [in <path>] [\"focus\"]"
+description: Cross-model code review of a commit, range, or uncommitted changes using the Arena model roster. Use when the user wants a second opinion on code, or another skill needs a cross-model verdict.
+argument-hint: "[<model>...] [<git-ref>|uncommitted] [in <path>] [\"focus\"]"
 ---
 
 # Cross-review
 
-Arguments, all optional, any order: a target (`uncommitted`, a ref, or a range; default `HEAD`), `in <path>` for the repo (default the current toplevel), free text as focus, and `gpt` or `gemini` to run only that reviewer (default both).
+Arguments, all optional, any order: a target (`uncommitted`, a ref, or a range; default `HEAD`), `in <path>` for the repo (default the current toplevel), free text as focus, and optional model/provider filters (matching any seat in `arena`, e.g. `opus`, `fable`, `gpt`, `gemini`, `grok`; default runs every seat).
 
 ## Reviewers
 
-| Arg | Id prefix | `target` |
-| --- | --- | --- |
-| `gpt` | `A` | `{ providerInstanceId: "codex", model: "gpt-6-astra", options: { reasoningEffort: "high", serviceTier: "priority" } }` |
-| `gemini` | `N` | `{ providerInstanceId: "antigravity", model: "gemini-4-neon", options: { thought_level: "high" } }` |
+Read the `## Seats` table in `~/.agents/skills/arena/SKILL.md` for the canonical reviewer roster (`providerInstanceId`, `model`, `options`). Use each seat's letter (`A`, `B`, `C`, ...) as its finding ID prefix `<P>`. Call `orchestrator_capabilities` once before delegating.
 
 ## Grades
 
@@ -25,7 +22,7 @@ A finding is graded against the intent of the change.
 
 ## Steps
 
-1. Call `delegate_task` once per selected reviewer, all in the same message so they run in parallel, with `role: "review"`, `title: "review <target> (<arg>)"`, the reviewer's `target`, and this brief (`<P>` is the reviewer's id prefix):
+1. Call `delegate_task` once per selected reviewer, all in the same message so they run in parallel, with `role: "review"`, `title: "review <target> (<seat>)"`, the seat's `target`, and this brief (`<P>` is the seat's letter):
 
    ```
    Review <TARGET> in <REPO_PATH>. For uncommitted changes, include untracked files.
@@ -47,7 +44,7 @@ A finding is graded against the intent of the change.
    VERDICT: APPROVE | VERDICT: CHANGES (N)
    ```
 
-2. When the results arrive, relay each report verbatim under the reviewer's name. To a report without a `VERDICT:` line, append `VERDICT: UNKNOWN (no verdict emitted)`. If a reviewer is unavailable or fails, say so and carry on with the other.
+2. When the results arrive, relay each report verbatim under the reviewer's model name. To a report without a `VERDICT:` line, append `VERDICT: UNKNOWN (no verdict emitted)`. If a reviewer is unavailable or fails, say so and carry on with the others.
 3. Regrade every finding against the code and the Grades above, whatever grade it arrived with. Under the reports, add one line per id with its outcome and the reason. Two ids for the same finding share one line:
    - `fix`: a blocker or should you confirmed in the code.
    - `disagree`: the claim is wrong, with the evidence (file:line, test, output).

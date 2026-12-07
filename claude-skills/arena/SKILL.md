@@ -1,6 +1,6 @@
 ---
 name: arena
-description: Cross-model debate on a non-obvious decision. Three models from three providers answer blind, rebut each other once, and the moderator reports agreements, disputes and new angles.
+description: Cross-model debate on a non-obvious decision. Five models from four providers answer blind, rebut each other once, and the moderator reports agreements, disputes and new angles.
 argument-hint: "<decision to debate> [roster or effort changes in plain words]"
 disable-model-invocation: true
 ---
@@ -15,9 +15,11 @@ Arena runs in T3 Code, where `delegate_task` reaches other providers. Anywhere e
 
 | Seat | `providerInstanceId` | `model` | `options` |
 | --- | --- | --- | --- |
-| A | `claudeAgent` | `claude-opus-5-5` | `{ effort: "high" }` |
-| B | `codex` | `gpt-6.1-sol` | `{ reasoningEffort: "high" }` |
-| C | `antigravity` | `gemini-4-neon` | `{ thought_level: "high" }` |
+| A | `claudeAgent` | `claude-opus-5-5` | `{ effort: "high", fastMode: false }` |
+| B | `claudeAgent` | `claude-fable-5-2` | `{ effort: "high", fastMode: false }` |
+| C | `codex` | `gpt-6.2-astra` | `{ reasoningEffort: "high", serviceTier: "default" }` |
+| D | `antigravity` | `gemini-4-neon` | `{ thought_level: "high" }` |
+| E | `cursor` | `grok-4.7` | `{ reasoning_effort: "high", fastMode: false }` |
 
 Roster or effort changes the user writes into the call replace the matching rows for that run. A seat keeps its letter and its model through both rounds.
 
@@ -25,10 +27,10 @@ Roster or effort changes the user writes into the call replace the matching rows
 
 1. Write the brief from the conversation and, when the decision is about a codebase, from the repo. It holds four things: the question in one or two sentences, the hard constraints, the known facts (with paths the seats can open), and the options raised so far. Leave out which option you or the user lean towards. If you cannot name the decision or its constraints, ask the user one question and stop.
 
-2. Round 1, blind openings. Call `orchestrator_capabilities`, then start all three seats in one message with `delegate_task`, `role: "research"`, `title: "arena <letter> opening"`, and this task:
+2. Round 1, blind openings. Call `orchestrator_capabilities`, then start every seat in one message with `delegate_task`, `role: "research"`, `title: "arena <letter> opening"`, and this task. `<N>` is the number of seats in the run.
 
    ```
-   You are one of three independent advisors on a decision. Nobody has seen
+   You are one of <N> independent advisors on a decision. Nobody has seen
    another advisor's answer yet. This is read-only work and your reply is your
    only output.
 
@@ -44,7 +46,7 @@ Roster or effort changes the user writes into the call replace the matching rows
    rests on and the biggest risk of your own recommendation. 400 words at most.
    ```
 
-3. Read the three openings. When all seats recommend the same thing and their assumptions are compatible, skip to step 5 and say in the final reply that the rebuttal was skipped. Otherwise continue.
+3. Read the openings. When all seats recommend the same thing and their assumptions are compatible, skip to step 5 and say in the final reply that the rebuttal was skipped. Otherwise continue.
 
 4. Round 2, one rebuttal. Start a fresh `delegate_task` per seat, same target as in round 1, `title: "arena <letter> rebuttal"`, with this task. The other openings go in verbatim under their letters, without model names.
 
@@ -54,17 +56,13 @@ Roster or effort changes the user writes into the call replace the matching rows
    Known facts: <FACTS>
    Options raised so far (not exhaustive): <OPTIONS>
 
-   This is the rebuttal round of a three-seat debate and your last word. You
+   This is the rebuttal round of a <N>-seat debate and your last word. You
    are seat <X>. This is read-only work and your reply is your only output.
 
    Your opening:
    <OPENING X>
 
-   Seat <Y>'s opening:
-   <OPENING Y>
-
-   Seat <Z>'s opening:
-   <OPENING Z>
+   <EVERY OTHER OPENING, each under "Seat <letter>'s opening:">
 
    Judge the arguments on their merits. State what you concede, what you still
    dispute and why, your updated recommendation, and what evidence would
