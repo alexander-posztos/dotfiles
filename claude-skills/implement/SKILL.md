@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implement one or more GitHub issues end to end, each in its own worktree and branch, and prove the change instead of describing it. Use when the user runs /implement, says "implement #N", "do issue N", or hands over a list of issue numbers to work through unattended. Covers tests, a browser click-through with screenshots, a cross-model code review, a gpt-6.2-astra UI click-through, one commit and one PR per branch, and an HTML report in chat with the link and the steps to test. Never merges.
+description: Implement one or more GitHub issues end to end, each in its own worktree and branch, and prove the change instead of describing it. Use when the user runs /implement, says "implement #N", "do issue N", or hands over a list of issue numbers to work through unattended. Covers tests, a browser click-through with screenshots, a cross-model code review, a Codex Astra UI click-through, one commit and one PR per branch, and an HTML report in chat with the link and the steps to test. Never merges.
 argument-hint: "<issue> [<issue>...]"
 ---
 
@@ -12,7 +12,7 @@ One issue = one branch `gh-N` = one worktree = one commit = one PR. The user rev
 
 - **Implementation** uses whichever model and provider this skill was invoked with. When fanning out multiple issues via `t3_thread_launch`, do not switch model or provider unless the user explicitly asks.
 - **Code review (step 5)** runs the `cross-review` skill (which uses the Arena model roster).
-- **Browser click-through (step 6)** uses `gpt-6.2-astra` (`codex`, `{ reasoningEffort: "high", serviceTier: "default" }`) via `delegate_task`.
+- **Browser click-through (step 6)** uses the latest GPT Astra on `codex` (`{ reasoningEffort: "high", serviceTier: "default" }`) via `delegate_task`.
 
 ## Worktree and layout
 
@@ -82,11 +82,11 @@ Run one round of the `cross-review` skill on `<base>..HEAD` with the worktree pa
 
 Save the report with its outcome lines as `evidence/review-round-1.md`. Fix confirmed `fix` findings, rerun the touched tests, and stop at this one round. Every `disagree` and `declined` id goes into the report's Open box with its one-line reason. Review findings are evidence, not orders; verify against the code before changing anything.
 
-### 6. Browser click-through (`gpt-6.2-astra`)
+### 6. Browser click-through (Codex Astra)
 
-Call `orchestrator_capabilities` if not already called in this thread, then launch a Codex child with `delegate_task`:
+Call `orchestrator_capabilities` if not already called in this thread, resolve the latest GPT Astra model on `codex`, and launch a Codex child with `delegate_task`:
 
-- `target`: `{ providerInstanceId: "codex", model: "gpt-6.2-astra", options: { reasoningEffort: "high", serviceTier: "default" } }`
+- `target`: `{ providerInstanceId: "codex", model: "<latest GPT Astra>", options: { reasoningEffort: "high", serviceTier: "default" } }`
 - `role`: `"review"`, `mode`: `"wait"`, `timeoutMs`: `1500000`
 - `task`: `codex-brief.md` next to this file with all placeholders filled in from the issue and repo `AGENTS.md` / `CLAUDE.md`
 

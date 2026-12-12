@@ -11,4 +11,4 @@ Files:
 
 This one is a project skill: drop the folder into `.claude/skills/implement/` of a project, fill in the two config blocks, then `/implement 123`.
 
-The two review steps use `cross-review` (the Arena model roster) for code review and a Codex child (`gpt-6.2-astra`, non-fast mode) with the built-in preview browser for the UI click-through, both through T3 Code's `delegate_task`. Swap in whatever second-model path you have, or drop the step. The flow still works with just the tests and your own click-through.
+The two review steps use `cross-review` (the Arena model roster) for code review and a Codex child (latest GPT Astra, non-fast mode) with the built-in preview browser for the UI click-through, both through T3 Code's `delegate_task`. Swap in whatever second-model path you have, or drop the step. The flow still works with just the tests and your own click-through.

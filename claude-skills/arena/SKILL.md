@@ -13,13 +13,15 @@ Arena runs in T3 Code, where `delegate_task` reaches other providers. Anywhere e
 
 ## Seats
 
+Resolve each seat's `model` ID from `orchestrator_capabilities` by picking the newest matching model on `providerInstanceId` (an exact slug in the table pins that seat).
+
 | Seat | `providerInstanceId` | `model` | `options` |
 | --- | --- | --- | --- |
-| A | `claudeAgent` | `claude-opus-5-5` | `{ effort: "high", fastMode: false }` |
-| B | `claudeAgent` | `claude-fable-5-2` | `{ effort: "high", fastMode: false }` |
-| C | `codex` | `gpt-6.2-astra` | `{ reasoningEffort: "high", serviceTier: "default" }` |
-| D | `antigravity` | `gemini-4-neon` | `{ thought_level: "high" }` |
-| E | `cursor` | `grok-4.7` | `{ reasoning_effort: "high", fastMode: false }` |
+| A | `claudeAgent` | latest Claude Opus | `{ effort: "high", fastMode: false }` |
+| B | `claudeAgent` | latest Claude Fable | `{ effort: "high", fastMode: false }` |
+| C | `codex` | latest GPT Astra | `{ reasoningEffort: "high", serviceTier: "default" }` |
+| D | `antigravity` | latest Gemini flagship (e.g. Gemini Neon) | `{ thought_level: "high" }` |
+| E | `cursor` | latest Grok | `{ reasoning_effort: "high", fastMode: false }` |
 
 Roster or effort changes the user writes into the call replace the matching rows for that run. A seat keeps its letter and its model through both rounds.
 
