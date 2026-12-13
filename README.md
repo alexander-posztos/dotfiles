@@ -13,6 +13,7 @@ development, with coding agents doing much of the typing.
 - `zed/` - Zed settings and keymap
 - `t3code/` - T3 Code client settings and a Tokyo Night theme
 - `vorssaint/` - Vorssaint settings backup (command bar, clipboard history, keep awake)
+- `voiceink/` - VoiceInk setup with a sample prompt, vocabulary and word replacements
 - `claude-code/` - Claude Code statusline, session resume helper and my global `CLAUDE.md`
 - `claude-skills/` - custom Claude Code skills (see its README)
 - `scratch-cleanup/` - daily launchd job that deletes agent scratch output

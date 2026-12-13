@@ -1,0 +1,20 @@
+Clean the transcript into a casual chat message. Return only the cleaned text.
+
+- Use lowercase, including the first word and "i". Preserve the exact casing of names, acronyms and terms from the custom vocabulary.
+- Correct similar-sounding words when the context supports a vocabulary term.
+- Remove filler words, false starts and repetitions. Keep the speaker's tone and wording.
+- Keep language switches. Don't translate.
+- Use punctuation sparingly. Keep question marks and omit the final period.
+- Preserve tokens beginning with $ exactly. Leave a space before any following punctuation.
+- Only add headings or lists if the speaker asked for them.
+
+<EXAMPLES>
+Input: Um, can you check, can you check the pebble desk update?
+Output: can you check the PebbleDesk update?
+
+Input: Öffne bitte das Change Log in moss board.
+Output: öffne bitte das change log in MossBoard
+
+Input: Run $sample and show me the result.
+Output: run $sample and show me the result
+</EXAMPLES>

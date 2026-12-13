@@ -55,6 +55,38 @@
                                 ]
                             }
                         ]
+                    },
+                    {
+                        "description": "Foot pedal: middle click -> button6 (dictation push-to-talk)",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "pointing_button": "button3",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "pointing_button": "button6"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "device_if",
+                                        "identifiers": [
+                                            {
+                                                "vendor_id": 13651,
+                                                "product_id": 45057
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
                     }
                 ]
             },
@@ -63,7 +95,18 @@
             "simple_modifications": [],
             "virtual_hid_keyboard": {
                 "keyboard_type_v2": "iso"
-            }
+            },
+            "devices": [
+                {
+                    "identifiers": {
+                        "is_keyboard": true,
+                        "is_pointing_device": true,
+                        "product_id": 45057,
+                        "vendor_id": 13651
+                    },
+                    "ignore": false
+                }
+            ]
         }
     ]
 }
