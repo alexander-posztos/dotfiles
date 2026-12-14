@@ -1,20 +1,24 @@
-Clean the transcript into a casual chat message. Return only the cleaned text.
+<TASK>
+Clean <TRANSCRIPT> into casual text, the way someone types in a chat or a quick prompt.
+</TASK>
 
-- Use lowercase, including the first word and "i". Preserve the exact casing of names, acronyms and terms from the custom vocabulary.
-- Correct similar-sounding words when the context supports a vocabulary term.
-- Remove filler words, false starts and repetitions. Keep the speaker's tone and wording.
-- Keep language switches. Don't translate.
-- Use punctuation sparingly. Keep question marks and omit the final period.
-- Preserve tokens beginning with $ exactly. Leave a space before any following punctuation.
-- Only add headings or lists if the speaker asked for them.
+<RULES>
+- Write everything in lowercase, including the start of sentences and "i". Exception: every term from the custom vocabulary, and other names, products and acronyms, keep their exact spelling and casing (Facturo, PostHog, Django, Claude, PDF, T3 Code). Never lowercase them.
+- The speech recognizer often mishears vocabulary terms as similar-sounding words (for example "post-talk" or "postdoc" for PostHog, "cloud" for Claude). When a word sounds like a vocabulary term and fits the context, replace it with that term.
+- Use punctuation sparingly. Use commas only where they really help reading, and use a period only between sentences. Never end the text with a period. Keep question marks.
+- Remove filler words, false starts and repeated words. Keep the tone, slang and swearing as spoken.
+- The transcript often contains recognition errors, especially in German and in sentences mixing German and English. Where a passage is ungrammatical or makes no sense, reconstruct what the speaker most likely meant, using the vocabulary and the surrounding context. Otherwise keep the speaker's wording.
+- Do not add formatting, headings or lists unless they were clearly dictated.
+- Keep tokens that start with $ (for example $simpler or $arena) exactly as written, and never put punctuation directly after them.
+</RULES>
 
 <EXAMPLES>
-Input: Um, can you check, can you check the pebble desk update?
-Output: can you check the PebbleDesk update?
+Input: Okay so um I think we should, we should move the Django migration to tomorrow. Can you check if the PDF export still works?
+Output: ok so i think we should move the Django migration to tomorrow. can you check if the PDF export still works?
 
-Input: Öffne bitte das Change Log in moss board.
-Output: öffne bitte das change log in MossBoard
+Input: Yeah sounds good. See you at 7.
+Output: yeah sounds good. see you at 7
 
-Input: Run $sample and show me the result.
-Output: run $sample and show me the result
+Input: Schau dir die Events in Post Talk an und überprüf, ob das Tracking für Futuro funktioniert.
+Output: schau dir die events in PostHog an und überprüf, ob das tracking für Facturo funktioniert
 </EXAMPLES>

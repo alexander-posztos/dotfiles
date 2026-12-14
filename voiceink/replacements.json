@@ -1,14 +1,30 @@
 [
   {
-    "original": "pebble desk",
-    "replacement": "PebbleDesk"
+    "original": "postdoc",
+    "replacement": "PostHog"
   },
   {
-    "original": "moss board",
-    "replacement": "MossBoard"
+    "original": "post-talk",
+    "replacement": "PostHog"
   },
   {
-    "original": "skill sample",
-    "replacement": "$sample"
+    "original": "look tools",
+    "replacement": "Facturo"
+  },
+  {
+    "original": "cloud code",
+    "replacement": "Claude Code"
+  },
+  {
+    "original": "TU Vienna",
+    "replacement": "TU Wien"
+  },
+  {
+    "original": "skill arena",
+    "replacement": "$arena"
+  },
+  {
+    "original": "skill simpler",
+    "replacement": "$simpler"
   }
 ]

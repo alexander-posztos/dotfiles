@@ -1,2 +1,14 @@
-PebbleDesk
-MossBoard
+TU Wien
+Facturo
+PostHog
+Claude
+Claude Code
+Codex
+ChatGPT
+Gemini
+T3 Code
+VoiceInk
+Django
+HTMX
+GitHub
+macOS
