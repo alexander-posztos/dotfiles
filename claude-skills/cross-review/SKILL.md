@@ -6,7 +6,7 @@ argument-hint: "[<model>...] [<git-ref>|uncommitted] [in <path>] [\"focus\"]"
 
 # Cross-review
 
-Arguments, all optional, any order: a target (`uncommitted`, a ref, or a range; default `HEAD`), `in <path>` for the repo (default the current toplevel), free text as focus, and optional model/provider filters (matching any seat in `arena`, e.g. `opus`, `fable`, `gpt`, `gemini`, `grok`; default runs every seat).
+Arguments, all optional, any order: a target (`uncommitted`, a ref, or a range; default `HEAD`), `in <path>` for the repo (default the current toplevel), free text as focus, and optional model/provider filters (matching any seat in `arena`, e.g. `opus`, `fable`, `gpt`, `gemini`; default runs every seat).
 
 ## Reviewers
 

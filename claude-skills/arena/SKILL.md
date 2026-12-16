@@ -1,7 +1,7 @@
 ---
 name: arena
-description: Cross-model debate on a non-obvious decision. Five models from four providers answer blind, rebut each other once, and the moderator reports agreements, disputes and new angles.
-argument-hint: "<decision to debate> [roster or effort changes in plain words]"
+description: Cross-model debate on a non-obvious decision. Four models from three providers (plus Grok when asked for Twitter/X research) answer blind, rebut each other once, and the moderator reports agreements, disputes and new angles.
+argument-hint: "<decision to debate> [roster or effort changes, or a Twitter/X research ask, in plain words]"
 disable-model-invocation: true
 ---
 
@@ -20,8 +20,9 @@ Resolve each seat's `model` ID from `orchestrator_capabilities` by picking the n
 | A | `claudeAgent` | latest Claude Opus | `{ effort: "high", fastMode: false }` |
 | B | `claudeAgent` | latest Claude Fable | `{ effort: "high", fastMode: false }` |
 | C | `codex` | latest GPT Astra | `{ reasoningEffort: "high", serviceTier: "default" }` |
-| D | `antigravity` | latest Gemini flagship (e.g. Gemini Neon) | `{ thought_level: "high" }` |
-| E | `cursor` | latest Grok | `{ reasoning_effort: "high", fastMode: false }` |
+| D | `antigravity` | latest Gemini Neon | `{ thought_level: "high" }` |
+
+Grok is the X seat. It joins as seat E (`cursor`, latest Grok, `{ reasoning_effort: "high", fastMode: false }`) only in a run where the user's call asks for research on X (Twitter). Its task in both rounds then ends with the line `Search X for what people report on this and cite the posts you rely on.`
 
 Roster or effort changes the user writes into the call replace the matching rows for that run. A seat keeps its letter and its model through both rounds.
 
