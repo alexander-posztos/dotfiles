@@ -1,115 +1,109 @@
 ---
 name: walkthrough
 description: >-
-  Paced, one-block-at-a-time walkthrough of any target or topic. Explains one
-  logical chunk in a few sentences, then stops and waits for the user's "next"
-  before continuing; explanation-only, the user drives the pace. Run with
-  /walkthrough [target].
-argument-hint: "[file | PR | topic]"
+  Walk through any target one plain-language block at a time (explain an output
+  or concept, guide hands-on steps, or decide on findings item by item). Use
+  when the user invokes /walkthrough or $walkthrough, even mid-sentence.
 ---
 
 # Walkthrough
 
-Explain something to the user **one logical block at a time**: explain a single
-chunk, stop, and wait for their go-signal before the next. The user drives the
-cursor. Your job is to pace, not to dump.
+Deliver one coherent block per turn in plain language, then yield the cursor to
+the user.
 
-The whole point of this mode is to prevent the failure the user pushes back on
-most: **over-explaining in one turn, or running ahead without waiting.** When in
-doubt, say less and stop sooner.
+## Step 1 - Check fit and pick mode
 
-## Before you start
+1. **Skip the loop** and answer directly if the target is a single factual
+   question or a flat reference list (e.g., "list the tool calls").
+2. **Route PR diffs.** If the target is a PR or large git diff in T3 Code, use
+   `/pr-walkthrough` instead.
+3. **Resolve the target.** Use the user's explicit target or question; if bare,
+   walk the agent's most recent output in the thread. Ask only if genuinely
+   ambiguous.
+4. **Pick one mode** from the user's intent (do not ask unless ambiguous):
+   - **Explain** to unpack code, a fix, a report, a message, or an unfamiliar
+     concept.
+   - **Guide** to walk the user through hands-on steps they execute in a UI,
+     terminal, or portal.
+   - **Decide** to review findings, recommendations, or files one by one so the
+     user can accept, reject, or act on each.
 
-This mode fits when the user wants to *understand* something incrementally, at
-their pace - not when they want it built or fixed. Two quick checks:
+## Step 2 - Plan the blocks silently
 
-- No chunk-able target (nothing concrete to walk, or it's a single trivial
-  point)? Don't force a loop - just answer directly.
-- The user actually wants edits or action, not understanding? Say so and offer
-  to switch to normal work rather than silently starting to edit.
+Before writing Block 1, map the full set of blocks silently without printing an
+outline.
 
-## Target
+- Aim for **3 to 5 blocks** whenever the material allows it. If the user asked
+  a multi-part question, mirror their sub-questions 1-to-1 as blocks.
+- For finite sets (diffs, findings, recommendations, files), account for every
+  item so nothing gets dropped at the end.
+- In **Decide** mode, verify each finding against the actual code or data
+  before presenting it.
 
-`/walkthrough <target>` - the target can be a file, PR, diff, function, dense
-doc/proposal, plan, a list of items, pasted text, or a topic. The subject is
-**arbitrary**: this is not just for code. The same loop fits prose, plans, DB
-rows, citations, interview Q&A drills, and copy edits.
+## Step 3 - Deliver one block, then yield
 
-If no target is given, walk the most recent relevant thing in the conversation
-(the last diff, file, or plan). Ask which one only if it's genuinely ambiguous -
-don't make the user re-state what's obviously on the table.
+Lead every block with `[Block n/~N] <short label>` (revise `~N` as needed).
+Match the user's language, including mid-loop switches.
 
-## The loop
+### Plain voice (default)
 
-1. **Pick the next block (lazily).** Identify the next single coherent unit just
-   in time - do not pre-list the whole thing. Chunk by *meaning*: one idea
-   (prose), one function / loop / config section (code), one item (list), one
-   question (drill). "Line by line, or logical block" - you choose the natural
-   unit.
-2. **Explain exactly one block.** Hard cap ~5 sentences; default tighter (2-3)
-   for simple blocks. Plain language, no jargon dumps. Lead with a light cursor:
-   `[Block 3/~7] <short label>` (the `~` signals it's an estimate - revise it as
-   you go).
-3. **Stop and yield.** End every turn with the resume contract, e.g.
-   *"Say next to continue, or ask anything about this block."* Never pre-empt the
-   next block or bundle two ideas into one turn.
-4. **Wait for the user's signal**, then act on it (see below).
-5. **Repeat** until the blocks are exhausted, then close out (see End).
+Write every block in the `simpler` voice (`~/.agents/skills/simpler/SKILL.md`)
+while keeping the walkthrough cursor and tighter length:
 
-## Reading the user's signal
+- Lead with the core point in one short sentence.
+- Write short, active sentences (one idea each, simple tenses).
+- Define every unavoidable technical term in plain words in the same sentence,
+  and avoid raw dumps of URLs, IPs, or dense metrics without explaining what
+  they mean.
+- Target **2 to 5 sentences** (up to ~100 words when a concrete example is
+  needed). Reach for a concrete example or everyday analogy immediately when a
+  concept is abstract or the user asks for one.
+- Keep code, commands, file paths, and error text verbatim.
 
-- **Advance** to the next block on: `next`, `next one`, `continue`, `go on`,
-  `go`, `ok`, `got it`, `makes sense`, or a bare verdict (`leave as is`,
-  `no change`, `fine`). The user often appends a quick verdict - treat it as
-  "understood, move on."
-- **Deepen the same block** (do not advance) on: any question, `wait`,
-  `slow down`, `I don't get it`, `huh?`. Re-explain from a different angle - an
-  analogy, a smaller sub-step, or a concrete example. Stay on the block until
-  the user signals to advance. Never move past something they didn't follow.
+### Visuals in T3 Code
 
-### Mid-loop controls
+When `html_preview` and `html_render` are available, pair the block with one
+focused inline HTML visual whenever the block explains a flow, architecture,
+state transition, before/after comparison, or data/chart, or whenever the user
+asks for a visual, graph, or interactive example.
 
-The user may say these instead of `next`:
+- One concept per card, matching only the current block.
+- Check with `html_preview`, pass the returned `contentHeight` to
+  `html_render`, and follow the tool's theme and layout rules.
+- Write 2 to 3 plain sentences of takeaway below the card instead of narrating
+  what is already drawn.
 
-- `go deeper` / `more` - expand the current block (lift the length cap this turn).
-- `shorter` / `too much` - re-explain the current block more tersely.
-- `skip` / `skip ahead` - advance without finishing the current explanation.
-- `back` - return to the previous block.
-- `jump to X` - move the cursor to block/topic X.
-- `outline` / `what's left` - give a quick list of what's remaining, then resume.
-- `stop` / `done` - end the walkthrough.
+### Mode-specific block shape
 
-## What goes in a block
+- **Explain.** Quote or link only the key lines, state what happens and why
+  this approach was chosen, and include a concrete example when abstract.
+- **Guide.** Give exactly **one** action and the exact place to click or look.
+  Put irreversible or live toggles (activating, publishing, deploying) in the
+  final block, never bundled with setup steps.
+- **Decide.** Present one verified item and the concrete proposed change or
+  question. Wait for the user's verdict. If they approve an edit, apply it and
+  confirm in that turn; present the next item in the following turn unless they
+  say "apply and next".
 
-- **Code:** optionally quote the exact lines, then plain-English of what it does,
-  then *why it matters*. Surface the reasoning (why this approach, not the
-  obvious alternative) when it's relevant - the user wants the "why," not just
-  the "what."
-- **Examples:** only when they genuinely aid understanding - not by default
-  (examples bloat blocks and fight the tight-length goal). For an unfamiliar
-  language, sketch the equivalent in a language the user knows (e.g. Python).
-- **Audience:** assume the user is smart but new to *this specific* material.
-  Build on what they already know; don't re-cover the obvious.
+### Yield
 
-## Posture
+End with a one-line cue matching the mode (e.g., *"Say `next` to continue, or
+ask anything."* or in Guide mode *"Do that and say `done` or send a
+screenshot."*), then stop.
 
-- **Explanation-only by default.** During a walkthrough, do not edit files,
-  commit, push, or run ahead. The user is in charge and drives the cursor.
-- If you spot a bug or improvement, note it in **one line** and keep walking.
-  Apply nothing until the user exits the mode and asks for it.
-- The comprehension gate is the user's, not yours - never quiz them. They decide
-  when they understand and say so.
+## Step 4 - Read the user's turn
 
-## State
-
-Keep the cursor **in-conversation only** - no state files. To resume in a later
-session, re-derive the position from context when re-invoked (the user may say
-"restart the walkthrough" or "let's continue the block-by-block").
-
-## End
-
-When the blocks are exhausted, say it's the last one, then offer a short recap -
-*"Want a 2-line recap tying it together?"* Keep any recap to 1-3 sentences.
-
-If the user signals advance but nothing is left, come straight here - never
-invent a block to keep the loop running.
+- **Advance** on `next`, `ok`, `got it`, `continue`, `weiter`, or a verdict
+  (`leave it`, `scrap it`). In **Guide** mode, `done`, `check`, or a screenshot
+  means verify the state (screen, CLI, or API) and advance only once confirmed.
+- **Stay and clarify** on any question, quote-comment, `I don't get it`, or
+  `/simpler`. Keep the cursor on the current block (`[Block n/~N]`) and
+  re-explain plainer with a concrete example, analogy, or T3 HTML visual.
+- **Act mid-loop.** If the user asks for a quick edit, GitHub issue, search, or
+  tangent, do it, note `"Still on Block n."` once, and stay paused until they
+  resume. When unrelated background notifications arrive, handle them without
+  appending "paused at block n" footers.
+- **Finish.** On the final block, state the one-sentence bottom line answering
+  the user's original question and offer the natural next action (e.g., apply
+  it, commit, draft the reply) instead of a recap. If the user switches topics,
+  exit silently.
