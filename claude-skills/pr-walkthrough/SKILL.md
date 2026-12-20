@@ -50,7 +50,7 @@ Repeat for the current block only, then **stop and yield** on every turn:
    python3 ~/.agents/skills/pr-walkthrough/pr_walkthrough.py render <cache_dir> --block <id> --show-diff
    ```
 2. Call `html_preview` on the returned `html_path`, read `contentHeight`, and call `html_render` with `path: html_path`, `title: "<cursor> - <block title>"`, and `height: clamp(contentHeight, 80, 2000)`.
-3. Below the rendered card, write tight Markdown commentary:
+3. Below the rendered card, write tight Markdown commentary (read `~/.agents/skills/simpler/SKILL.md` and apply its rules as prose style, without invoking `/simpler` as a skill):
    - 2-5 sentences covering what changed, why this approach was chosen, and how it connects to prior blocks. Skip repeating lines already visible above.
    - Clickable file links using absolute paths (`[models.py:120](/abs/path/models.py:120)`) for the key spots so the user can jump straight into T3's file viewer.
    - **Worth checking** (1-2 lines, omit completely when clean) only when you spot a concrete bug, edge case, or risk. Keep it out of the user's ledger unless they confirm (`flag it`).
