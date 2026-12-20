@@ -2,12 +2,16 @@
 raycast/extensions/
 
 # Machine-local app state and secrets
+NuGet/
 configstore/
+fish/
+gcloud/
 gcp/
 gh/
 himalaya/
 mpv/
 mcp-publisher/
+rclone/
 stripe/
 
 # Pi config moved to its own repo

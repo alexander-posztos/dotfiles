@@ -9,7 +9,8 @@ A few custom [Claude Code](https://claude.com/claude-code) skills I use day to d
 | `to-html` | Re-renders what the conversation already produced as one self-contained HTML page and opens it in the browser. The page is editable: you correct wording in place and leave comments per block, then hand the result back with one click. |
 | `close-the-loop` | A bug-fix loop for web apps: reproduce the bug as a failing test (red), make the smallest fix, confirm it in a real browser with Playwright, watch the test go green, then graduate that test into the suite as a permanent regression guard. |
 | `texten-at` | German copy without AI tells, in Austrian standard German. 27 patterns (English-shaped German, AI vocabulary, grammar and structure tells) plus a Germany-German to Austrian mapping. Audits or rewrites. See its own [README](texten-at/README.md). |
-| `walkthrough` | Explains a file, PR, diff or topic one logical block at a time and waits for your "next" before continuing. You drive the pace, it never runs ahead. |
+| `walkthrough` | Walks any target one plain-language block at a time (uses the `simpler` voice by default, adapts to explain, hands-on guide, or item-by-item decide modes, and renders inline HTML visuals in T3 Code when helpful). |
+| `pr-walkthrough` | Block-by-block PR and diff walkthrough inside T3 Code. Maps large PRs into dependency-ordered semantic chapters with a noise bucket, renders verbatim interactive HTML diffs inline via `html_render`, and tracks a review ledger you can post to GitHub or fix locally. |
 | `variants` | Builds N genuinely distinct design variants of a UI section inside the real app behind a floating switcher. You flip through them live, pick one, and it promotes the winner and deletes the scaffolding. |
 | `strategy-debate` | Multi-round strategy debate across the Arena model roster via T3 Code `delegate_task`, with a synthesis of agreements, disputes, a recommendation and evidence to collect. |
 | `simpler` | Re-explains the previous answer in ASD-STE100-inspired simplified language. For when an explanation didn't land. |
@@ -27,4 +28,4 @@ ln -s "$PWD/grill-me" ~/.agents/skills/grill-me
 ```
 
 Then invoke it in a session: `/grill-me`, `/handoff`, `/to-html`, `/close-the-loop`,
-`/texten-at`, `/walkthrough`, `/variants`, `/strategy-debate`, `/simpler`, `/implement 123`, `/cross-review main..HEAD`, `/arena <decision>` (or just ask in plain language).
+`/texten-at`, `/walkthrough`, `/pr-walkthrough`, `/variants`, `/strategy-debate`, `/simpler`, `/implement 123`, `/cross-review main..HEAD`, `/arena <decision>` (or just ask in plain language).
