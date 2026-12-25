@@ -61,7 +61,7 @@ Restate the title and the acceptance criteria in two lines. The user's comments 
 
 Follow the shape in the issue label:
 
-- `bug`: use the `close-the-loop` skill if available. Red test first (failing with the reported bug), then the smallest fix, then green. The browser step of that skill is step 4 here.
+- `bug`: red test first (failing with the reported bug), then the smallest fix, then green.
 - `enhancement` / `refactor` / `chore`: write focused tests alongside the change in the file that owns the feature.
 
 While working, run the single test file. Run the fast test suite once at the end of this step, plus any project linter. Project rules (`AGENTS.md` / `CLAUDE.md`) apply as usual (analytics events, i18n, admin registration, whatever the repo demands).
