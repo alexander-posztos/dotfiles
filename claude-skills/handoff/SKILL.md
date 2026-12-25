@@ -40,7 +40,7 @@ git status -s 2>/dev/null || echo "(clean)"
 
 ## Style rules
 
-- User's voice. No AI fluff ("I'll help...", "Let me know..."). No emdashes, use regular hyphens.
+- User's voice. No AI fluff ("I'll help...", "Let me know...").
 - Concise. Trim adjectives. Cut anything trivially derivable from the repo.
 - If you overrun 300 words, drop optional sections first, then trim the working agreement.
 - No emoji unless the user already uses them.

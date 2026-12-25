@@ -1,13 +1,9 @@
 ---
 name: close-the-loop
 description: >-
-  A bug-fix loop for web apps. Reproduce the bug with a failing test (red),
-  make the smallest fix, confirm it in a real browser with Playwright, watch the test go
-  green, then graduate that test into the suite as a permanent regression guard. Use this
-  whenever the user is fixing a bug, debugging, or reports that something is "broken",
-  "not working", "throwing an error", "returns the wrong thing", or "used to work" in a
-  web app - even if they never mention tests. The whole point is to prove a fix works in
-  more than one way instead of claiming "done" off a code-read.
+  Prove a web-app bug fix with a failing test first, the smallest fix, a real browser
+  check, and a permanent regression test. Use when the user asks to close the loop or
+  wants a fix proven red to green, or when another skill calls it.
 ---
 
 # Close the loop
